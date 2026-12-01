@@ -1,0 +1,216 @@
+<?php require_once "auth.php"; ?>
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="auto">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Device: Master Alarm</title>
+
+    <link href="https://fonts.googleapis.com/css?family=Poppins" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Inter" rel="stylesheet">
+    <link rel="stylesheet" href="/node_modules/bootstrap/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/main.css">
+
+    <style>
+        .card-form {
+            background: #FFFFFF;
+            border-radius: 15px;
+        }
+
+        .text-variables {
+            font-family: 'Inter';
+            font-style: normal;
+            font-weight: 400;
+            font-size: 16px;
+            width: 150px;
+        }
+
+        .input-form {
+            border: 1px solid #000000;
+            border-radius: 5px;
+        }
+
+        .input-variables {
+            /* background: #FFFFFF; */
+            border: 1px solid #000000;
+            border-radius: 5px;
+            padding-left: 5px;
+            padding-right: 5px;
+            width: 100px;
+        }
+
+        .input-variables-pos-1 {
+            /* margin-left: 45px; */
+            margin-left: 135px;
+            text-align: center;
+        }
+
+        .input-variables-pos-2 {
+            /* margin-left: 75px; */
+            /* text-align: center; */
+            display: none;
+        }
+
+        .input-variables-pos-3 {
+            margin-left: 85px;
+            text-align: center;
+        }
+
+        .input-variables-pos-4 {
+            margin-left: 30px;
+            text-align: center;
+        }
+
+        .input-variables-pos-5 {
+            margin-left: 220px;
+            text-align: center;
+        }
+
+        .input-variables-pos-6 {
+            margin-left: 130px;
+            text-align: center;
+        }
+
+        .btn-simpan {
+            background: #548CD8;
+            border-radius: 7px;
+            color: #000000;
+        }
+    </style>
+</head>
+
+<body class="d-flex align-items-stretch">
+    <?php include "sideNav.php"; ?>
+    <div class="flex-fill ps-5 py-5 overflow-x-auto" id="contentBody">
+        <div class="fs-2 fw-bolder">Device</div>
+        <div class="fs-5 fw-bolder mb-2" id="titleHeader">--No Seri-- Nama Alat</div>
+
+        <div class="card-form p-4" style="width: 900px;">
+            <form id="formDevice">
+                <input type="hidden" name="action" value="pressure_setting.set_setting_device" hidden>
+                <div class="row mb-2">
+                    <div class="col-lg-3"><label for="inputRumahSakit">Rumah Sakit</label></div>
+                    <div class="col-lg-9">
+                        <select class="form-select input-form" id="inputRumahSakit" name="id_user">
+                            <option selected>-- Pilih rumah sakit --</option>
+                            <!-- <option value="1">One</option>
+                            <option value="2">Two</option>
+                            <option value="3">Three</option> -->
+                        </select>
+                    </div>
+                </div>
+                <div class="row mb-2">
+                    <div class="col-lg-3"><label for="inputJenisAlat">Jenis Alat</label></div>
+                    <div class="col-lg-9">
+                        <select class="form-select input-form" id="inputJenisAlat" name="id">
+                            <option selected>-- Jenis Alat --</option>
+                            <!-- <option value="1">One</option>
+                            <option value="2">Two</option>
+                            <option value="3">Three</option> -->
+                        </select>
+                    </div>
+                </div>
+                <div class="row mb-2">
+                    <div class="col-lg-3"><label for="inputSerialNumber">Serial Number</label></div>
+                    <div class="col-lg-9">
+                        <input type="text" class="form-control input-form" id="inputSerialNumber" name="serial_number" readonly>
+                    </div>
+                </div>
+                <div class="row mb-2">
+                    <div class="col-lg-3"><label for="inputNamaRuang">Nama Ruang</label></div>
+                    <div class="col-lg-9">
+                        <input type="text" class="form-control input-form" id="inputNamaRuang" name="nama_ruang">
+                    </div>
+                </div>
+
+                <div class="mb-4 mt-4">
+                    <div class="text-center mb-2">
+                        <img src="/img/pressure_setting_batas_pressure.svg" alt="">
+                    </div>
+                    <div class="d-flex flex-row align-items-center mb-2">
+                        <div class="text-variables">OXYGEN</div>
+                        <div><input type="number" class="input-variables form-control input-variables-pos-1" step="0.1" id="input_oxy_vl_l" name="oxy_vl_l"></div>
+                        <div><input type="number" class="input-variables form-control input-variables-pos-2" step="0.1" id="input_oxy_l_n" name="oxy_l_n"></div>
+                        <div><input type="number" class="input-variables form-control input-variables-pos-3" step="0.1" id="input_oxy_n_h" name="oxy_n_h"></div>
+                        <div>
+                            <select class="form-select input-variables input-variables-pos-4">
+                                <option value="Bar">Bar</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-row align-items-center mb-2">
+                        <div class="text-variables">NITROUS OXIDE</div>
+                        <div><input type="number" class="input-variables form-control input-variables-pos-1" step="0.1" id="input_nit_oxi_vl_l" name="nit_oxi_vl_l"></div>
+                        <div><input type="number" class="input-variables form-control input-variables-pos-2" step="0.1" id="input_nit_oxi_l_n" name="nit_oxi_l_n"></div>
+                        <div><input type="number" class="input-variables form-control input-variables-pos-3" step="0.1" id="input_nit_oxi_n_h" name="nit_oxi_n_h"></div>
+                        <div>
+                            <select class="form-select input-variables input-variables-pos-4">
+                                <option value="Bar">Bar</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-row align-items-center mb-2">
+                        <div class="text-variables">MEDICAL AIR</div>
+                        <div><input type="number" class="input-variables form-control input-variables-pos-1" step="0.1" id="input_med_air_vl_l" name="med_air_vl_l"></div>
+                        <div><input type="number" class="input-variables form-control input-variables-pos-2" step="0.1" id="input_med_air_l_n" name="med_air_l_n"></div>
+                        <div><input type="number" class="input-variables form-control input-variables-pos-3" step="0.1" id="input_med_air_n_h" name="med_air_n_h"></div>
+                        <div>
+                            <select class="form-select input-variables input-variables-pos-4">
+                                <option value="Bar">Bar</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-row align-items-center mb-2">
+                        <div class="text-variables">INSTRUMENTS AIR</div>
+                        <div><input type="number" class="input-variables form-control input-variables-pos-1" step="0.1" id="input_ins_air_vl_l" name="ins_air_vl_l"></div>
+                        <div><input type="number" class="input-variables form-control input-variables-pos-2" step="0.1" id="input_ins_air_l_n" name="ins_air_l_n"></div>
+                        <div><input type="number" class="input-variables form-control input-variables-pos-3" step="0.1" id="input_ins_air_n_h" name="ins_air_n_h"></div>
+                        <div>
+                            <select class="form-select input-variables input-variables-pos-4">
+                                <option value="Bar">Bar</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-row align-items-center mb-2">
+                        <div class="text-variables">CARBON DIOXIDE</div>
+                        <div><input type="number" class="input-variables form-control input-variables-pos-1" step="0.1" id="input_cb_dio_vl_l" name="cb_dio_vl_l"></div>
+                        <div><input type="number" class="input-variables form-control input-variables-pos-2" step="0.1" id="input_cb_dio_l_n" name="cb_dio_l_n"></div>
+                        <div><input type="number" class="input-variables form-control input-variables-pos-3" step="0.1" id="input_cb_dio_n_h" name="cb_dio_n_h"></div>
+                        <div>
+                            <select class="form-select input-variables input-variables-pos-4">
+                                <option value="Bar">Bar</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <div class="text-center mb-2">
+                        <img src="/img/pressure_setting_vacuum_set.svg">
+                    </div>
+                    <div class="d-flex flex-row align-items-center mb-2">
+                        <div class="text-variables">VACUUM</div>
+                        <div><input type="number" class="input-variables form-control input-variables-pos-5" step="0.1" id="input_vac_vl_n" name="vac_vl_n"></div>
+                        <div>
+                            <select class="form-select input-variables input-variables-pos-6">
+                                <option value="inHg">inHg</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <button type="submit" class="btn btn-primary btn-simpan">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="/node_modules/jquery/dist/jquery.min.js"></script>
+    <script src="/node_modules/bootstrap/dist/js/bootstrap.min.js"></script>
+    <script src="/js/main.js"></script>
+    <script src="/js/pressure_setting.js"></script>
+</body>
+
+</html>

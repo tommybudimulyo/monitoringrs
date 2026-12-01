@@ -1,0 +1,24 @@
+$(function() {
+  $.post("/api/web/", { action: "device.get_access" })
+    .done(function(data) {
+      if (data["msg"] == "success") {
+        console.log(data["data"]);
+        if (data["data"]["ma_access"] == true) {
+          $("#link_ma").attr("href", "master_alarm.php");
+        } else {
+          $("#link_ma").attr("href", "#");
+        }
+        if (data["data"]["mv_access"] == true) {
+          $("#link_mv").attr("href", "medical_vacuum/");
+        } else {
+          $("#link_mv").attr("href", "#");
+        }
+        if (data["data"]["ca_access"] == true) {
+          $("#link_ca").attr("href", "compressed_air/");
+        } else {
+          $("#link_ca").attr("href", "#");
+        }
+      }
+    })
+    .fail(failReqHandler);
+});

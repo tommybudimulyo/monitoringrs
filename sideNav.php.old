@@ -1,0 +1,122 @@
+<?php
+require_once __DIR__ . "/auth.php";
+$fileName = basename($_SERVER['SCRIPT_FILENAME']);
+$in = 0;
+if ($fileName == "dashboard.php" || $fileName == "dashboard_rumah_sakit.php") {
+    $in = 1;
+} else if (strpos($_SERVER['REQUEST_URI'], "/device/") !== false) {
+    $in = 2;
+} else if ($fileName == "pressure_setting.php") {
+    $in = 3;
+} else if (strpos($_SERVER['REQUEST_URI'], "/user_management/") !== false) {
+    $in = 4;
+}
+?>
+<div class="d-flex flex-column align-self-stretch p-3" style="width: 280px !important;" id="sideNav">
+    <a href="/" class="mb-3 mb-2 mx-auto link-body-emphasis text-decoration-none fs-4" id="sideNavHeader">IoT Medical
+        Environment</a>
+    <a href="/" class="mb-3 mb-2 mx-auto link-body-emphasis text-decoration-none">
+        <img src="/img/navside_logo.svg">
+    </a>
+
+    <ul class="nav nav-pills flex-column mb-auto">
+        <li class="nav-item" style="padding-left: 16px; padding-right: 16px; padding-top: 8px; padding-bottom: 8px">
+            <div class="row" id="btnProfile">
+                <div class="col-auto"><img src="<?php echo $_SESSION['path_img']; ?>" alt="" width="40" height="40"
+                        class="rounded-circle mx-auto" style="object-fit: cover;"></div>
+                <div class="col text-white d-flex align-items-center" style="padding-left: 8px;">
+                    <!-- Putra Medikaltek Indonesia -->
+                    <?php echo $_SESSION['nama_rs']; ?>
+                </div>
+            </div>
+        </li>
+        <li class="nav-item">
+            <a href="/dashboard.php" class="nav-link <?php if ($in == 1)
+                echo "active"; ?>">
+                <?php
+                if ($in == 1)
+                    echo "<img src=\"/img/navside_dashboard.svg\">";
+                else
+                    echo "<img src=\"/img/navside_dashboard_grey.svg\">";
+                ?>
+                <span class="ms-3">Dashboard</span>
+            </a>
+        </li>
+        <li>
+            <a href="/device/" class="nav-link <?php if ($in == 2)
+                echo "active"; ?>">
+                <?php
+                if ($in == 2)
+                    echo "<img src=\"/img/navside_device.svg\">";
+                else
+                    echo "<img src=\"/img/navside_device_grey.svg\">";
+                ?>
+                <span class="ms-3">Device</span>
+            </a>
+        </li>
+        <li>
+            <a href="/pressure_setting.php" class="nav-link <?php if ($in == 3)
+                echo "active"; ?>">
+                <!-- <svg width="40" height="40" viewBox="0 0 32 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M14.4653 4.57698C12.4586 4.82831 10.8013 5.33096 9.09539 6.20725C7.49987 7.03213 6.16803 8.02434 4.92227 9.3391C2.46722 11.9102 0.969942 15.0484 0.429781 18.7599C0.282581 19.778 0.282581 22.2848 0.435861 23.3221C0.663061 24.8942 1.1293 26.544 1.74306 27.9233C2.0253 28.5741 2.1789 28.7868 2.44898 28.935C2.7005 29.0704 29.2989 29.0704 29.5504 28.935C29.8205 28.7868 29.9738 28.5741 30.2564 27.9233C30.8762 26.5312 31.3549 24.83 31.5696 23.2579C31.7168 22.1948 31.7168 19.8169 31.5696 18.7794C31.048 15.0934 29.5261 11.8971 27.0772 9.3391C24.7389 6.89672 21.8912 5.3565 18.5344 4.72515C17.9453 4.60923 17.5156 4.58336 16.2452 4.57059C15.386 4.55749 14.5821 4.56387 14.4653 4.57698ZM15.0176 7.7085C15.0176 8.99739 15.0852 9.242 15.4717 9.50005C15.9626 9.81589 16.6378 9.61597 16.865 9.08778C16.9632 8.86232 16.9815 8.65602 16.9815 7.70883V6.59398L17.3066 6.63901C18.9514 6.83893 20.3815 7.23843 21.664 7.85701L22.0077 8.02467L21.6029 8.74607C20.9524 9.91232 20.8909 10.0672 20.9277 10.3894C21.0074 11.1307 21.8176 11.5557 22.3882 11.1562C22.6154 11.0016 22.738 10.8081 23.3271 9.74499L23.7076 9.05552L24.2231 9.46141C24.9165 10.0027 25.5917 10.6472 26.1623 11.3044C26.6349 11.852 27.353 12.8251 27.353 12.9024C27.353 12.9283 26.9847 13.1665 26.5367 13.4309C25.5671 14.0108 25.3524 14.1977 25.2663 14.533C25.1252 15.0871 25.4442 15.667 25.9658 15.8088C26.3277 15.9056 26.4813 15.8474 27.4816 15.2352C27.9482 14.9516 28.3408 14.7198 28.3594 14.7198C28.4144 14.7198 28.9424 16.1182 29.1264 16.7496C29.4272 17.7872 29.6848 19.1789 29.6848 19.7783V20.0037H28.5924C27.6471 20.0037 27.4752 20.0165 27.2912 20.126C27.0397 20.2615 26.8004 20.6996 26.8004 21.0154C26.8004 21.3313 27.009 21.7049 27.273 21.879C27.4938 22.0208 27.5799 22.0335 28.6048 22.053L29.7034 22.0789L29.6605 22.5688C29.5684 23.6836 29.1021 25.5716 28.648 26.6606L28.5252 26.9633L15.9869 26.9505L3.45506 26.9311L3.20354 26.2544C2.7677 25.0881 2.4365 23.6702 2.33826 22.5684L2.29538 22.0785L3.39394 22.0527C4.42498 22.0332 4.50466 22.0268 4.73186 21.8786C4.98978 21.711 5.19203 21.3246 5.19843 20.996C5.19843 20.6996 4.95298 20.2615 4.70754 20.126C4.52354 20.0165 4.3517 20.0037 3.39426 20.0037H2.29538L2.33826 19.4688C2.3997 18.6762 2.65122 17.4582 2.95202 16.5046C3.17922 15.7829 3.54722 14.8226 3.62722 14.7326C3.64578 14.7198 4.03842 14.9453 4.51106 15.2352C5.51747 15.8474 5.67107 15.9056 6.03299 15.8088C6.55459 15.667 6.87363 15.0871 6.73251 14.533C6.64643 14.198 6.43171 14.0108 5.46211 13.4309C5.01411 13.1668 4.64578 12.9283 4.64578 12.9024C4.64578 12.8251 5.36995 11.8457 5.81795 11.3299C6.36419 10.6918 7.10051 9.9896 7.76963 9.46107C8.05187 9.23562 8.29123 9.05518 8.29731 9.06157C8.30339 9.07434 8.52451 9.47384 8.78819 9.95096C9.04611 10.4277 9.32227 10.8918 9.39587 10.969C9.95427 11.6199 10.9792 11.2654 11.0714 10.3891C11.1082 10.0605 11.0714 9.97011 10.4087 8.77798L9.99139 8.024L10.3351 7.85634C11.6301 7.23776 13.6368 6.68336 14.9133 6.60608C15.0116 6.60037 15.0176 6.6968 15.0176 7.7085Z" fill="#94A3B8" />
+                    <path d="M21.5662 15.1321C21.0321 15.4738 20.2711 16.0601 18.9457 17.1683C17.2887 18.56 14.8337 20.7188 14.6007 20.996C14.3981 21.2409 14.2202 21.7563 14.2202 22.098C14.2202 22.4781 14.3981 22.9421 14.6621 23.2579C15.2391 23.941 16.1229 24.0697 16.9143 23.5801C17.2765 23.3547 20.8545 17.6 21.689 15.8988C22.2167 14.8226 22.1982 14.7326 21.5662 15.1321Z" fill="#94A3B8" />
+                </svg> -->
+                <?php
+                if ($in == 3)
+                    echo "<img src=\"/img/navside_pressure_setting.svg\">";
+                else
+                    echo "<img src=\"/img/navside_pressure_setting_grey.svg\">";
+                ?>
+                <span class="ms-3">Pressure Setting</span>
+            </a>
+        </li>
+        <li <?php if ($_SESSION['level'] == 2)
+            echo "hidden"; ?>>
+            <a href="/user_management/" class="nav-link <?php if ($in == 4)
+                echo "active"; ?>">
+                <!-- <svg width="40" height="40" viewBox="0 0 30 31" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M27.5 6.45833C27.5 7.88562 26.3812 9.04167 25 9.04167C23.6187 9.04167 22.5 7.88562 22.5 6.45833C22.5 5.03104 23.6187 3.875 25 3.875C26.3812 3.875 27.5 5.03104 27.5 6.45833ZM27.5 27.125C27.5 27.4815 27.36 27.8044 27.1337 28.0382C26.9075 28.272 26.595 28.4167 26.25 28.4167H26.25H23.75H23.75C23.6637 28.4167 23.5795 28.4076 23.4982 28.3904C23.2399 28.3357 23.0106 28.1987 22.837 28.007C22.628 27.7761 22.5 27.4659 22.5 27.125V24.5417H22.5V20.6667H20V12.9167C20 11.4894 21.1187 10.3333 22.5 10.3333H23.7175H26.2825H27.5C28.8812 10.3333 30 11.4894 30 12.9167V20.6667H27.5V24.5417H27.5V27.125Z" fill="#475569" />
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M7.49998 6.45833C7.49998 7.88562 6.38123 9.04167 4.99998 9.04167C3.61873 9.04167 2.49998 7.88562 2.49998 6.45833C2.49998 5.03104 3.61873 3.875 4.99998 3.875C6.38123 3.875 7.49998 5.03104 7.49998 6.45833ZM7.5 27.125C7.5 27.4815 7.36 27.8044 7.13375 28.0382C6.9075 28.272 6.595 28.4167 6.25 28.4167H6.24998H3.75H3.74998C3.66374 28.4167 3.57953 28.4076 3.49818 28.3904C3.26195 28.3404 3.04993 28.2215 2.88269 28.0549C2.6468 27.8199 2.49998 27.4901 2.49998 27.125V24.5417H2.5V20.6667H0V12.9167C0 11.4894 1.11875 10.3333 2.5 10.3333H3.71748H6.2825H7.49998C8.88123 10.3333 9.99998 11.4894 9.99998 12.9167V20.6667H7.49998V24.5417H7.5V27.125Z" fill="#475569" />
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M11.25 3.875C11.25 6.01529 12.9288 7.75 15 7.75C17.0712 7.75 18.75 6.01529 18.75 3.875C18.75 1.73471 17.0712 0 15 0C12.9288 0 11.25 1.73471 11.25 3.875ZM11.25 29.7083C11.25 30.4213 11.81 31 12.5 31H17.5C18.19 31 18.75 30.4213 18.75 29.7083V21.9583H22.5V14.2083C22.5 12.068 20.8212 10.3333 18.75 10.3333H11.25C9.17875 10.3333 7.5 12.068 7.5 14.2083V21.9583H11.25V29.7083Z" fill="#94A3B8" />
+                </svg> -->
+                <?php
+                if ($in == 4)
+                    echo "<img src=\"/img/navside_user_management.svg\">";
+                else
+                    echo "<img src=\"/img/navside_user_management_grey.svg\">";
+                ?>
+                <span class="ms-3">User Management</span>
+            </a>
+        </li>
+        <li>
+            <a href="/logout.php" class="nav-link">
+                <img src="/img/navside_logout.svg" style="width: 40px; height:auto;">
+                <span class="ms-3">Logout</span>
+            </a>
+        </li>
+    </ul>
+</div>
+
+<div class="toast-container position-fixed top-0 end-0 p-3" id="toastContainerNotif">
+    <div id="toastNotif" class="toast text-bg-success" role="alert" aria-live="assertive" aria-atomic="true">
+        <!-- <div class="toast-header d-flex justify-content-between text-bg-success" id="toastNotifHead">
+            <div></div>
+            <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div> -->
+        <div class="toast-body d-flex justify-content-between">
+            <div id="toastNotifBody"></div>
+            <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+
+<audio id="audio_beep" loop></audio>
+
+<script>
+    function logout_confirm() {
+        if (confirm(`Apakah anda ingin log out?`) === true) {
+            window.location.href = "/logout.php";
+        }
+    }
+    // document.getElementById('btnProfile').onclick = logout_confirm;
+</script>

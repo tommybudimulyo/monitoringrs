@@ -1,0 +1,50 @@
+<svg width="247" height="54" viewBox="0 0 247 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_128_812)">
+<rect width="247" height="54" rx="27" fill="#EA0000"/>
+<g filter="url(#filter0_ii_128_812)">
+<rect width="247" height="54" rx="27" fill="#EA0000"/>
+</g>
+<rect x="0.5" y="0.5" width="246" height="53" rx="26.5" stroke="black"/>
+<g filter="url(#filter1_ii_128_812)">
+<rect x="5" y="5" width="103" height="44" rx="22" fill="white"/>
+</g>
+<path d="M139.765 35.5723V39H128.412V35.5723H139.765ZM129.848 17.6719V39H125.453V17.6719H129.848ZM138.285 26.3584V29.6982H128.412V26.3584H138.285ZM139.75 17.6719V21.1143H128.412V17.6719H139.75ZM144.335 17.6719H148.056L153.534 33.3311L159.013 17.6719H162.733L155.028 39H152.04L144.335 17.6719ZM142.328 17.6719H146.034L146.708 32.9355V39H142.328V17.6719ZM161.034 17.6719H164.755V39H160.36V32.9355L161.034 17.6719ZM176.913 31.3975H171.479V27.9697H176.913C177.753 27.9697 178.437 27.833 178.964 27.5596C179.491 27.2764 179.877 26.8857 180.121 26.3877C180.365 25.8896 180.487 25.3281 180.487 24.7031C180.487 24.0684 180.365 23.4775 180.121 22.9307C179.877 22.3838 179.491 21.9443 178.964 21.6123C178.437 21.2803 177.753 21.1143 176.913 21.1143H173.002V39H168.607V17.6719H176.913C178.583 17.6719 180.014 17.9746 181.205 18.5801C182.406 19.1758 183.324 20.001 183.959 21.0557C184.594 22.1104 184.911 23.3164 184.911 24.6738C184.911 26.0508 184.594 27.2422 183.959 28.248C183.324 29.2539 182.406 30.0303 181.205 30.5771C180.014 31.124 178.583 31.3975 176.913 31.3975ZM197.479 17.6719V39H193.1V17.6719H197.479ZM204.042 17.6719V21.1143H186.64V17.6719H204.042ZM209.711 17.6719L214.164 27.3984L218.617 17.6719H223.407L216.391 31.2363V39H211.938V31.2363L204.906 17.6719H209.711Z" fill="white"/>
+</g>
+<defs>
+<filter id="filter0_ii_128_812" x="0" y="-4" width="247" height="62" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4"/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.337255 0 0 0 0 0.337255 0 0 0 0 0.337255 0 0 0 0.4 0"/>
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_128_812"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="-4"/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.3375 0 0 0 0 0.3375 0 0 0 0 0.3375 0 0 0 0.4 0"/>
+<feBlend mode="normal" in2="effect1_innerShadow_128_812" result="effect2_innerShadow_128_812"/>
+</filter>
+<filter id="filter1_ii_128_812" x="5" y="1" width="103" height="52" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4"/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.9625 0 0 0 0 0.316823 0 0 0 0 0.316823 0 0 0 0.46 0"/>
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_128_812"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="-4"/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="effect1_innerShadow_128_812" result="effect2_innerShadow_128_812"/>
+</filter>
+<clipPath id="clip0_128_812">
+<rect width="247" height="54" rx="27" fill="white"/>
+</clipPath>
+</defs>
+</svg>
